@@ -4,7 +4,10 @@
  * See the LICENSE file for details.
  */
 
-import { useEffect, useRef, useState } from "react";
+import { FullScreenOutline } from "@makeplane/propel/icons";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { cn } from "@plane/utils";
+import { MermaidFullScreenModal } from "./mermaid-full-screen-modal";
 
 type MermaidApi = (typeof import("mermaid"))["default"];
 
@@ -68,6 +71,9 @@ export function MermaidDiagram({ code, onError }: Props) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
+  const [svg, setSvg] = useState<string | null>(null);
+  const [isFullScreen, setIsFullScreen] = useState(false);
+  const closeFullScreen = useCallback(() => setIsFullScreen(false), []);
   const dark = useIsDarkTheme();
   const onErrorRef = useRef(onError);
   onErrorRef.current = onError;
@@ -78,6 +84,7 @@ export function MermaidDiagram({ code, onError }: Props) {
     const timer = setTimeout(() => {
       if (!code.trim()) {
         if (containerRef.current) containerRef.current.innerHTML = "";
+        setSvg(null);
         setError(null);
         setLoading(false);
         onErrorRef.current?.(false);
@@ -85,15 +92,17 @@ export function MermaidDiagram({ code, onError }: Props) {
       }
       const run = async () => {
         try {
-          const svg = await renderMermaid(code, dark);
+          const rendered = await renderMermaid(code, dark);
           if (cancelled || !containerRef.current) return;
           // securityLevel "strict" sanitizes the SVG with DOMPurify before it is returned
-          containerRef.current.innerHTML = svg;
+          containerRef.current.innerHTML = rendered;
+          setSvg(rendered);
           setError(null);
           onErrorRef.current?.(false);
         } catch (err: unknown) {
           if (cancelled) return;
           if (containerRef.current) containerRef.current.innerHTML = "";
+          setSvg(null);
           setError(err instanceof Error ? err.message : String(err));
           onErrorRef.current?.(true);
         } finally {
@@ -109,9 +118,33 @@ export function MermaidDiagram({ code, onError }: Props) {
   }, [code, dark]);
 
   return (
-    <div className="mermaid-diagram my-2 overflow-x-auto rounded-lg bg-layer-3 p-4" contentEditable={false}>
+    <div
+      className="mermaid-diagram group/diagram relative my-2 overflow-x-auto rounded-lg bg-layer-3 p-4"
+      contentEditable={false}
+    >
       {loading && !error && <div className="text-13 text-tertiary">Rendering diagram…</div>}
-      <div ref={containerRef} className="flex justify-center [&_svg]:h-auto [&_svg]:max-w-full" />
+      <div
+        ref={containerRef}
+        className={cn("flex justify-center [&_svg]:h-auto [&_svg]:max-w-full", { "cursor-zoom-in": !!svg })}
+        onDoubleClick={() => svg && setIsFullScreen(true)}
+      />
+      {svg && (
+        <button
+          type="button"
+          className="absolute right-2 bottom-2 hidden size-8 items-center justify-center rounded-md border border-subtle bg-layer-1 text-tertiary backdrop-blur-sm transition duration-150 ease-in-out group-hover/diagram:flex hover:text-primary"
+          aria-label="View diagram full screen"
+          title="View full screen"
+          onMouseDown={(e) => e.preventDefault()}
+          onClick={(e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            setIsFullScreen(true);
+          }}
+        >
+          <FullScreenOutline className="size-4" />
+        </button>
+      )}
+      {isFullScreen && svg && <MermaidFullScreenModal svg={svg} onClose={closeFullScreen} />}
       {error && (
         <div className="text-13 text-danger-primary">
           <div className="font-medium">Mermaid syntax error</div>
