@@ -17,6 +17,8 @@ import { cn } from "@plane/utils";
 // types
 import type { TCodeBlockAttributes } from "./types";
 import { ECodeBlockAttributeNames } from "./types";
+import { MermaidDiagram } from "./mermaid-diagram";
+import { isMermaidCodeBlock } from "./utils/mermaid";
 
 // we just have ts support for now
 const lowlight = createLowlight(common);
@@ -30,6 +32,10 @@ export function CodeBlockComponent({ node }: Props) {
   const [copied, setCopied] = useState(false);
   // derived values
   const attrs = node.attrs as TCodeBlockAttributes;
+  const isMermaid = isMermaidCodeBlock(attrs[ECodeBlockAttributeNames.LANGUAGE], node.textContent);
+  const [showCode, setShowCode] = useState(false);
+  const [hasDiagramError, setHasDiagramError] = useState(false);
+  const codeVisible = !isMermaid || showCode || hasDiagramError;
 
   const copyToClipboard = async (e: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
     try {
@@ -64,7 +70,24 @@ export function CodeBlockComponent({ node }: Props) {
         </button>
       </Tooltip>
 
-      <pre className="my-2 rounded-lg bg-layer-3 p-4 text-primary">
+      {isMermaid && (
+        <button
+          type="button"
+          contentEditable={false}
+          className="absolute top-2 right-12 z-10 hidden h-8 items-center rounded-md border border-subtle bg-layer-1 px-2 text-11 text-tertiary backdrop-blur-sm transition duration-150 ease-in-out group-hover/code:flex hover:text-primary"
+          onClick={(e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            setShowCode((prev) => !prev);
+          }}
+        >
+          {showCode ? "Hide code" : "Show code"}
+        </button>
+      )}
+
+      {isMermaid && <MermaidDiagram code={node.textContent} onError={setHasDiagramError} />}
+
+      <pre className={cn("my-2 rounded-lg bg-layer-3 p-4 text-primary", { hidden: !codeVisible })}>
         <NodeViewContent as="code" className="whitespace-pre-wrap" />
       </pre>
     </NodeViewWrapper>
