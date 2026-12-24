@@ -344,6 +344,14 @@
     "waiting": "Waiting for a webhook",
     "empty": "No connected repositories.",
     "connect_error": "Could not connect. Check the repository URL, your project access, and whether it is already connected.",
-    "error": "Could not load or update Forgejo connections. Please try again."
+    "error": "Could not load or update Forgejo connections. Please try again.",
+    "account_heading": "Toàn bộ tài khoản",
+    "account_description": "Chỉ cần kết nối một lần để bao gồm mọi kho lưu trữ của một người dùng hoặc tổ chức Forgejo, kể cả kho mới. Mã mục công việc (PROJ-123) quyết định dự án. Chỉ những dự án mà bạn là thành viên mới được liên kết.",
+    "account_url": "URL tài khoản",
+    "connect_account": "Kết nối tài khoản",
+    "connect_account_error": "Không thể kết nối. Hãy kiểm tra URL tài khoản và xem tài khoản đã được kết nối chưa.",
+    "confirm_disconnect_account": "Ngắt kết nối tài khoản này? Webhook sẽ ngừng được nhận. Các liên kết hiện có của mục công việc vẫn được giữ.",
+    "setup_account": "Trong phần cài đặt của người dùng hoặc tổ chức Forgejo, mở Webhook và thêm một webhook Forgejo. Dùng POST, application/json, URL và khóa bí mật bên dưới, rồi bật các sự kiện Push và Pull Request.",
+    "repository_heading": "Một kho lưu trữ"
   }
 }

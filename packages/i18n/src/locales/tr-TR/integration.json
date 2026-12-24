@@ -344,6 +344,14 @@
     "waiting": "Waiting for a webhook",
     "empty": "No connected repositories.",
     "connect_error": "Could not connect. Check the repository URL, your project access, and whether it is already connected.",
-    "error": "Could not load or update Forgejo connections. Please try again."
+    "error": "Could not load or update Forgejo connections. Please try again.",
+    "account_heading": "Tüm hesap",
+    "account_description": "Bir kez bağlandığınızda, yenileri de dahil olmak üzere bir Forgejo kullanıcısının veya kuruluşunun tüm depoları kapsanır. Projeyi iş öğesi anahtarı (PROJ-123) belirler. Yalnızca üyesi olduğunuz projelere bağlantı eklenir.",
+    "account_url": "Hesap URL'si",
+    "connect_account": "Hesabı bağla",
+    "connect_account_error": "Bağlanılamadı. Hesap URL'sini ve hesabın zaten bağlı olup olmadığını kontrol ediniz.",
+    "confirm_disconnect_account": "Bu hesabın bağlantısı kesilsin mi? Webhook alımı durur. İş öğelerindeki mevcut bağlantılar kalır.",
+    "setup_account": "Forgejo kullanıcı veya kuruluş ayarlarında Webhook bölümünü açınız ve bir Forgejo webhook'u ekleyiniz. POST, application/json, aşağıdaki URL ve gizli anahtarı kullanınız; Push ve Pull Request olaylarını etkinleştiriniz.",
+    "repository_heading": "Tek depo"
   }
 }

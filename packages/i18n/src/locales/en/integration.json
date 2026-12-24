@@ -344,6 +344,14 @@
     "waiting": "Waiting for a webhook",
     "empty": "No connected repositories.",
     "connect_error": "Could not connect. Check the repository URL, your project access, and whether it is already connected.",
-    "error": "Could not load or update Forgejo connections. Please try again."
+    "error": "Could not load or update Forgejo connections. Please try again.",
+    "account_heading": "Whole account",
+    "account_description": "Connect once to cover every repository of a Forgejo user or organization, including new ones. The work item key (PROJ-123) decides the project. Only projects you are a member of are linked.",
+    "account_url": "Account URL",
+    "connect_account": "Connect account",
+    "connect_account_error": "Could not connect. Check the account URL and whether it is already connected.",
+    "confirm_disconnect_account": "Disconnect this account? Incoming webhooks will stop. Existing work item links remain.",
+    "setup_account": "In the settings of the Forgejo user or organization, open Webhooks and add a Forgejo webhook. Use POST, application/json, the URL and secret below, and enable Push and Pull Request events.",
+    "repository_heading": "Single repository"
   }
 }

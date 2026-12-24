@@ -344,6 +344,14 @@
     "waiting": "Waiting for a webhook",
     "empty": "No connected repositories.",
     "connect_error": "Could not connect. Check the repository URL, your project access, and whether it is already connected.",
-    "error": "Could not load or update Forgejo connections. Please try again."
+    "error": "Could not load or update Forgejo connections. Please try again.",
+    "account_heading": "Весь аккаунт",
+    "account_description": "Одно подключение охватывает все репозитории пользователя или организации Forgejo, включая новые. Проект определяется ключом рабочего элемента (PROJ-123). Ссылки добавляются только в проекты, участником которых Вы являетесь.",
+    "account_url": "URL аккаунта",
+    "connect_account": "Подключить аккаунт",
+    "connect_account_error": "Не удалось подключиться. Проверьте URL аккаунта и не подключён ли он уже.",
+    "confirm_disconnect_account": "Отключить этот аккаунт? Вебхуки перестанут приниматься. Существующие ссылки в рабочих элементах сохранятся.",
+    "setup_account": "В настройках пользователя или организации Forgejo откройте раздел «Вебхуки» и добавьте вебхук Forgejo. Используйте POST, application/json, указанные ниже URL и секрет, затем включите события Push и Pull Request.",
+    "repository_heading": "Один репозиторий"
   }
 }

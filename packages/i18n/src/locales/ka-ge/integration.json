@@ -344,6 +344,14 @@
     "waiting": "Waiting for a webhook",
     "empty": "No connected repositories.",
     "connect_error": "Could not connect. Check the repository URL, your project access, and whether it is already connected.",
-    "error": "Could not load or update Forgejo connections. Please try again."
+    "error": "Could not load or update Forgejo connections. Please try again.",
+    "account_heading": "მთელი ანგარიში",
+    "account_description": "ერთხელ დაკავშირება მოიცავს Forgejo-ს მომხმარებლის ან ორგანიზაციის ყველა რეპოზიტორიას, მათ შორის ახლებსაც. პროექტს განსაზღვრავს სამუშაო ელემენტის გასაღები (PROJ-123). ბმულები ემატება მხოლოდ იმ პროექტებს, რომელთა წევრიც თქვენ ხართ.",
+    "account_url": "ანგარიშის URL",
+    "connect_account": "ანგარიშის დაკავშირება",
+    "connect_account_error": "დაკავშირება ვერ მოხერხდა. შეამოწმეთ ანგარიშის URL და უკვე ხომ არ არის დაკავშირებული.",
+    "confirm_disconnect_account": "გსურთ ამ ანგარიშის გათიშვა? Webhook-ების მიღება შეწყდება. სამუშაო ელემენტების არსებული ბმულები დარჩება.",
+    "setup_account": "Forgejo-ს მომხმარებლის ან ორგანიზაციის პარამეტრებში გახსენით Webhooks და დაამატეთ Forgejo-ს webhook. გამოიყენეთ POST, application/json, ქვემოთ მოცემული URL და საიდუმლო გასაღები და ჩართეთ Push და Pull Request მოვლენები.",
+    "repository_heading": "ერთი რეპოზიტორია"
   }
 }

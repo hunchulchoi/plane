@@ -344,6 +344,14 @@
     "waiting": "Waiting for a webhook",
     "empty": "No connected repositories.",
     "connect_error": "Could not connect. Check the repository URL, your project access, and whether it is already connected.",
-    "error": "Could not load or update Forgejo connections. Please try again."
+    "error": "Could not load or update Forgejo connections. Please try again.",
+    "account_heading": "Seluruh akun",
+    "account_description": "Hubungkan sekali untuk mencakup semua repositori milik pengguna atau organisasi Forgejo, termasuk yang baru. Kunci item kerja (PROJ-123) menentukan proyeknya. Hanya proyek tempat Anda menjadi anggota yang ditautkan.",
+    "account_url": "URL akun",
+    "connect_account": "Hubungkan akun",
+    "connect_account_error": "Tidak dapat terhubung. Periksa URL akun dan apakah akun tersebut sudah terhubung.",
+    "confirm_disconnect_account": "Putuskan akun ini? Webhook tidak akan diterima lagi. Tautan item kerja yang ada tetap tersimpan.",
+    "setup_account": "Di pengaturan pengguna atau organisasi Forgejo, buka Webhook dan tambahkan webhook Forgejo. Gunakan POST, application/json, URL dan secret di bawah, lalu aktifkan peristiwa Push dan Pull Request.",
+    "repository_heading": "Satu repositori"
   }
 }

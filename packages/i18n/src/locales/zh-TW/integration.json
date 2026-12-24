@@ -19,7 +19,7 @@
   },
   "github_integration": {
     "name": "GitHub",
-    "description": "將您的 GitHub 工作項目與 Plane 連接並同步",
+    "description": "將您的 GitHub 工作事項與 Plane 連接並同步",
     "connect_org": "連接組織",
     "connect_org_description": "將您的 GitHub 組織與 Plane 連接",
     "processing": "處理中",
@@ -48,7 +48,7 @@
     "pr_state_mapping_empty_state": "映射的 PR 狀態將在此處顯示",
     "remove_pr_state_mapping": "移除此拉取請求狀態映射",
     "remove_pr_state_mapping_confirmation": "您確定要移除此拉取請求狀態映射嗎？",
-    "issue_sync_message": "工作項目已同步到 {project}",
+    "issue_sync_message": "工作事項已同步到 {project}",
     "link": "將 GitHub 倉庫連接到 Plane 專案",
     "pull_request_automation": "拉取請求自動化",
     "pull_request_automation_description": "配置從 GitHub 到 Plane 專案的拉取請求狀態映射",
@@ -85,7 +85,7 @@
     "MR_READY_FOR_MERGE": "當 MR 準備合併時，將狀態設置為",
     "MR_MERGED": "當 MR 已合併時，將狀態設置為",
     "MR_CLOSED": "當 MR 關閉時，將狀態設置為",
-    "integration_enabled_text": "啟用 GitLab 整合後，您可以自動化工作項目工作流程",
+    "integration_enabled_text": "啟用 GitLab 整合後，您可以自動化工作事項工作流程",
     "choose_entity": "選擇實體",
     "choose_project": "選擇專案",
     "link_plane_project": "連接 Plane 專案",
@@ -344,6 +344,14 @@
     "waiting": "Waiting for a webhook",
     "empty": "No connected repositories.",
     "connect_error": "Could not connect. Check the repository URL, your project access, and whether it is already connected.",
-    "error": "Could not load or update Forgejo connections. Please try again."
+    "error": "Could not load or update Forgejo connections. Please try again.",
+    "account_heading": "整個帳戶",
+    "account_description": "只需連線一次，即可涵蓋 Forgejo 使用者或組織的所有儲存庫，包括新建的儲存庫。專案由工作事項編號（PROJ-123）決定。僅連結您所屬的專案。",
+    "account_url": "帳戶 URL",
+    "connect_account": "連線帳戶",
+    "connect_account_error": "無法連線。請檢查帳戶 URL 以及該帳戶是否已連線。",
+    "confirm_disconnect_account": "要中斷此帳戶的連線嗎？將停止接收 Webhook。現有的工作事項連結會保留。",
+    "setup_account": "在 Forgejo 使用者或組織的設定中開啟 Webhook，新增一個 Forgejo Webhook。選擇 POST 和 application/json，輸入下方的 URL 和密鑰，並啟用 Push 和 Pull Request 事件。",
+    "repository_heading": "單一儲存庫"
   }
 }

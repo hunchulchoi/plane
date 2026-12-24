@@ -16,6 +16,14 @@ export type TForgejoRepository = {
   secret?: string;
 };
 
+export type TForgejoAccount = {
+  id: string;
+  account_url: string;
+  webhook_url: string;
+  last_received_at: string | null;
+  secret?: string;
+};
+
 export class ForgejoService extends APIService {
   constructor() {
     super(API_BASE_URL);
@@ -36,5 +44,19 @@ export class ForgejoService extends APIService {
 
   async disconnect(slug: string, id: string): Promise<void> {
     await this.delete(`/api/workspaces/${slug}/forgejo-repositories/${id}/`);
+  }
+
+  async listAccounts(slug: string): Promise<TForgejoAccount[]> {
+    const response = await this.get(`/api/workspaces/${slug}/forgejo-accounts/`);
+    return response.data;
+  }
+
+  async connectAccount(slug: string, accountUrl: string): Promise<TForgejoAccount> {
+    const response = await this.post(`/api/workspaces/${slug}/forgejo-accounts/`, { account_url: accountUrl });
+    return response.data;
+  }
+
+  async disconnectAccount(slug: string, id: string): Promise<void> {
+    await this.delete(`/api/workspaces/${slug}/forgejo-accounts/${id}/`);
   }
 }

@@ -344,6 +344,14 @@
     "waiting": "Waiting for a webhook",
     "empty": "No connected repositories.",
     "connect_error": "Could not connect. Check the repository URL, your project access, and whether it is already connected.",
-    "error": "Could not load or update Forgejo connections. Please try again."
+    "error": "Could not load or update Forgejo connections. Please try again.",
+    "account_heading": "Întregul cont",
+    "account_description": "O singură conectare acoperă toate depozitele unui utilizator sau ale unei organizații Forgejo, inclusiv cele noi. Cheia activității (PROJ-123) stabilește proiectul. Sunt asociate doar proiectele din care faceți parte.",
+    "account_url": "Adresa URL a contului",
+    "connect_account": "Conectează contul",
+    "connect_account_error": "Conectarea nu a reușit. Verificați adresa URL a contului și dacă acesta este deja conectat.",
+    "confirm_disconnect_account": "Deconectați acest cont? Webhookurile nu vor mai fi primite. Linkurile existente ale activităților se păstrează.",
+    "setup_account": "În setările utilizatorului sau ale organizației Forgejo, deschideți Webhookuri și adăugați un webhook Forgejo. Folosiți POST, application/json, adresa URL și secretul de mai jos și activați evenimentele Push și Pull Request.",
+    "repository_heading": "Un singur depozit"
   }
 }

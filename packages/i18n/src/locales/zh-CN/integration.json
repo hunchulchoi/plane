@@ -344,6 +344,14 @@
     "waiting": "Waiting for a webhook",
     "empty": "No connected repositories.",
     "connect_error": "Could not connect. Check the repository URL, your project access, and whether it is already connected.",
-    "error": "Could not load or update Forgejo connections. Please try again."
+    "error": "Could not load or update Forgejo connections. Please try again.",
+    "account_heading": "整个账户",
+    "account_description": "只需连接一次，即可涵盖 Forgejo 用户或组织的所有仓库，包括新建的仓库。项目由工作项编号（PROJ-123）决定。仅关联您所属的项目。",
+    "account_url": "账户 URL",
+    "connect_account": "连接账户",
+    "connect_account_error": "无法连接。请检查账户 URL 以及该账户是否已连接。",
+    "confirm_disconnect_account": "要断开此账户的连接吗？将停止接收 Webhook。现有的工作项链接会保留。",
+    "setup_account": "在 Forgejo 用户或组织的设置中打开 Webhook，添加一个 Forgejo Webhook。选择 POST 和 application/json，输入下方的 URL 和密钥，并启用 Push 和 Pull Request 事件。",
+    "repository_heading": "单个仓库"
   }
 }

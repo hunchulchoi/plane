@@ -91,4 +91,4 @@ from .sticky import Sticky
 
 from .description import Description, DescriptionVersion
 from .passkey import Passkey
-from .integration.forgejo import ForgejoRepository, ForgejoDelivery
+from .integration.forgejo import ForgejoAccount, ForgejoAccountDelivery, ForgejoDelivery, ForgejoRepository

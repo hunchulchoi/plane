@@ -344,6 +344,14 @@
     "waiting": "Waiting for a webhook",
     "empty": "No connected repositories.",
     "connect_error": "Could not connect. Check the repository URL, your project access, and whether it is already connected.",
-    "error": "Could not load or update Forgejo connections. Please try again."
+    "error": "Could not load or update Forgejo connections. Please try again.",
+    "account_heading": "Celý účet",
+    "account_description": "Jedným pripojením pokryjete všetky repozitáre používateľa alebo organizácie Forgejo vrátane nových. Projekt určuje kľúč pracovnej položky (PROJ-123). Prepájajú sa iba projekty, ktorých ste členom.",
+    "account_url": "Adresa URL účtu",
+    "connect_account": "Pripojiť účet",
+    "connect_account_error": "Pripojenie zlyhalo. Skontrolujte adresu URL účtu a či už nie je pripojený.",
+    "confirm_disconnect_account": "Odpojiť tento účet? Webhooky sa prestanú prijímať. Existujúce odkazy v pracovných položkách zostanú.",
+    "setup_account": "V nastaveniach používateľa alebo organizácie Forgejo otvorte Webhooky a pridajte webhook Forgejo. Použite POST, application/json, nižšie uvedenú adresu URL a tajný kľúč a zapnite udalosti Push a Pull Request.",
+    "repository_heading": "Jeden repozitár"
   }
 }

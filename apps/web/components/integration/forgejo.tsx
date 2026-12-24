@@ -11,6 +11,8 @@ import { useTranslation } from "@plane/i18n";
 import { ForgejoService } from "@/services/integrations/forgejo.service";
 import type { TForgejoRepository } from "@/services/integrations/forgejo.service";
 import { ProjectService } from "@/services/project";
+import { ForgejoAccounts } from "./forgejo-account";
+import { ForgejoConnection, ForgejoWebhookSecret } from "./forgejo-connection";
 
 const service = new ForgejoService();
 const projectService = new ProjectService();
@@ -64,9 +66,14 @@ export function ForgejoIntegration({ workspaceSlug }: { workspaceSlug: string })
   return (
     <section className="flex flex-col gap-4 border-b border-subtle py-6" aria-labelledby="forgejo-heading">
       <h4 id="forgejo-heading" className="text-16 font-semibold">
+        {/* i18n-ignore: product name */}
         Forgejo
       </h4>
-      <p className="text-13 text-secondary">{t("forgejo_integration.description")}</p>
+      <ForgejoAccounts workspaceSlug={workspaceSlug} />
+      <div className="flex flex-col gap-1 pt-2">
+        <h5 className="text-14 font-medium">{t("forgejo_integration.repository_heading")}</h5>
+        <p className="text-13 text-secondary">{t("forgejo_integration.description")}</p>
+      </div>
       {(error || loadError || projectError) && (
         <p role="alert" className="text-13 text-danger-primary">
           {error ?? t("forgejo_integration.error")}
@@ -122,73 +129,26 @@ export function ForgejoIntegration({ workspaceSlug }: { workspaceSlug: string })
         />
       </form>
       {created?.secret && (
-        <div role="status" className="flex max-w-2xl flex-col gap-3 rounded-md border border-subtle p-4">
-          <p className="text-13">{t("forgejo_integration.setup")}</p>
-          <label className="text-13">
-            {t("forgejo_integration.webhook_url")}
-            <input
-              className="mt-1 block w-full rounded border border-subtle bg-surface-1 p-2"
-              readOnly
-              value={created.webhook_url}
-              onFocus={(event) => event.target.select()}
-            />
-          </label>
-          <label className="text-13">
-            {t("forgejo_integration.secret")}
-            <input
-              className="mt-1 block w-full rounded border border-subtle bg-surface-1 p-2"
-              readOnly
-              value={created.secret}
-              onFocus={(event) => event.target.select()}
-            />
-          </label>
-          <p className="text-13 text-secondary">{t("forgejo_integration.secret_notice")}</p>
-          <Button
-            size="sm"
-            stretch="auto"
-            variant="secondary"
-            label={t("forgejo_integration.done")}
-            onClick={() => setCreated(null)}
-          />
-        </div>
+        <ForgejoWebhookSecret
+          instructions={t("forgejo_integration.setup")}
+          webhookUrl={created.webhook_url}
+          secret={created.secret}
+          onDone={() => setCreated(null)}
+        />
       )}
       {!repositories && !loadError && <p className="text-13">{t("integrations.loading")}</p>}
       {repositories?.length === 0 && <p className="text-13 text-secondary">{t("forgejo_integration.empty")}</p>}
       <ul className="flex flex-col gap-3">
         {repositories?.map((repo) => (
-          <li
+          <ForgejoConnection
             key={repo.id}
-            className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-subtle p-3"
-          >
-            <div className="min-w-0 text-13">
-              <p className="font-medium">{repo.project_name}</p>
-              <a
-                className="break-all text-accent-primary"
-                href={repo.repository_url}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {repo.repository_url}
-              </a>
-              <p className="break-all text-secondary">
-                {t("forgejo_integration.webhook_url")}: {repo.webhook_url}
-              </p>
-              <p className="text-secondary">
-                {t("forgejo_integration.last_received")}:{" "}
-                {repo.last_received_at
-                  ? new Date(repo.last_received_at).toLocaleString()
-                  : t("forgejo_integration.waiting")}
-              </p>
-            </div>
-            <Button
-              size="sm"
-              stretch="auto"
-              variant="secondary"
-              label={t("forgejo_integration.disconnect")}
-              disabled={busy}
-              onClick={() => void disconnect(repo.id)}
-            />
-          </li>
+            title={repo.project_name}
+            url={repo.repository_url}
+            webhookUrl={repo.webhook_url}
+            lastReceivedAt={repo.last_received_at}
+            disabled={busy}
+            onDisconnect={() => void disconnect(repo.id)}
+          />
         ))}
       </ul>
     </section>

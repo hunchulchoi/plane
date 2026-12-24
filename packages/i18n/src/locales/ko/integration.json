@@ -344,6 +344,14 @@
     "waiting": "웹훅 수신 대기 중",
     "empty": "연결된 저장소가 없습니다.",
     "connect_error": "연결하지 못했습니다. 저장소 URL, 프로젝트 접근 권한, 중복 연결 여부를 확인하세요.",
-    "error": "Forgejo 연결을 불러오거나 변경하지 못했습니다. 다시 시도하세요."
+    "error": "Forgejo 연결을 불러오거나 변경하지 못했습니다. 다시 시도하세요.",
+    "account_heading": "계정 전체",
+    "account_description": "한 번만 연결하면 Forgejo 사용자나 조직의 모든 저장소에 적용되며, 새 저장소도 포함됩니다. 프로젝트는 작업 키(PROJ-123)로 정해집니다. 내가 멤버인 프로젝트의 작업에만 링크가 추가됩니다.",
+    "account_url": "계정 URL",
+    "connect_account": "계정 연결",
+    "connect_account_error": "연결하지 못했습니다. 계정 URL과 중복 연결 여부를 확인하세요.",
+    "confirm_disconnect_account": "계정 연결을 해제할까요? 웹훅 수신이 중단되며 기존 작업 링크는 유지됩니다.",
+    "setup_account": "Forgejo 사용자 또는 조직 설정의 웹훅에서 Forgejo 웹훅을 추가하세요. POST, application/json을 선택하고 아래 URL과 비밀키를 입력한 뒤 Push와 Pull Request 이벤트를 켜세요.",
+    "repository_heading": "저장소 하나"
   }
 }
