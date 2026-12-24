@@ -5,6 +5,8 @@
 from django.urls import path
 
 from plane.app.views import (
+    ProjectDailyProgressDayEndpoint,
+    ProjectDailyProgressEndpoint,
     ProjectViewSet,
     DeployBoardViewSet,
     ProjectInvitationsViewset,
@@ -128,5 +130,15 @@ urlpatterns = [
         "workspaces/<str:slug>/projects/<uuid:project_id>/preferences/member/<uuid:member_id>/",
         ProjectMemberPreferenceEndpoint.as_view(),
         name="project-member-preference",
+    ),
+    path(
+        "workspaces/<str:slug>/projects/<uuid:project_id>/daily-progress/",
+        ProjectDailyProgressEndpoint.as_view(),
+        name="project-daily-progress",
+    ),
+    path(
+        "workspaces/<str:slug>/projects/<uuid:project_id>/daily-progress/<str:day>/",
+        ProjectDailyProgressDayEndpoint.as_view(),
+        name="project-daily-progress-day",
     ),
 ]

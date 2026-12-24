@@ -9,13 +9,11 @@ import { useParams } from "next/navigation";
 import useSWR from "swr";
 // ui
 import { useTranslation } from "@plane/i18n";
-import { Avatar } from "@makeplane/propel/components/avatar";
 import { EmptyStateCompact } from "@plane/blocks/empty-state";
 import { Card } from "@plane/blocks/card";
 import { Loader } from "@plane/blocks/skeleton";
-import { calculateTimeAgo, getFileURL } from "@plane/utils";
 // components
-import { ActivityMessage, IssueLink } from "@/components/core/activity";
+import { ProfileActivityRow } from "./activity-row";
 // constants
 import { USER_PROFILE_ACTIVITY } from "@plane/constants";
 // helpers
@@ -57,31 +55,11 @@ export const ProfileActivity = observer(function ProfileActivity() {
         ) : Array.isArray(userProfileActivity.results) && userProfileActivity.results.length > 0 ? (
           <div className="space-y-5">
             {userProfileActivity.results.map((activity) => (
-              <div key={activity.id} className="flex gap-3">
-                <Avatar
-                  alt={activity.actor_detail?.display_name}
-                  tooltip={activity.actor_detail?.display_name}
-                  src={getFileURL(activity.actor_detail?.avatar_url)}
-                  size="sm"
-                />
-                <div className="flex min-h-6 min-w-0 flex-1 items-center break-words">
-                  <p className="text-body-xs-regular text-secondary">
-                    <span className="font-medium text-primary">
-                      {currentUser?.id === activity.actor_detail?.id ? "You" : activity.actor_detail?.display_name}{" "}
-                    </span>
-                    {activity.field ? (
-                      <ActivityMessage activity={activity} showIssue />
-                    ) : (
-                      <span>
-                        created <IssueLink activity={activity} />
-                      </span>
-                    )}{" "}
-                    <span className="text-caption-sm-regular whitespace-nowrap text-secondary">
-                      {calculateTimeAgo(activity.created_at)}
-                    </span>
-                  </p>
-                </div>
-              </div>
+              <ProfileActivityRow
+                key={activity.id}
+                activity={activity}
+                isCurrentUser={currentUser?.id === activity.actor_detail?.id}
+              />
             ))}
           </div>
         ) : (

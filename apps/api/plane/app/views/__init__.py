@@ -11,6 +11,8 @@ from .project.base import (
     ProjectArchiveUnarchiveEndpoint,
 )
 
+from .project.daily_progress import ProjectDailyProgressDayEndpoint, ProjectDailyProgressEndpoint
+
 from .project.invite import (
     UserProjectInvitationsViewset,
     ProjectInvitationsViewset,
@@ -73,6 +75,7 @@ from .workspace.user import (
     WorkspaceUserPropertiesEndpoint,
     WorkspaceUserProfileEndpoint,
     WorkspaceUserActivityEndpoint,
+    WorkspaceUserActivityGraphEndpoint,
     WorkspaceUserProfileStatsEndpoint,
     UserActivityGraphEndpoint,
     UserIssueCompletedGraphEndpoint,

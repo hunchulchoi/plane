@@ -94,6 +94,13 @@
         "empty": "Nenalezena žádná aktivita.",
         "button": "Stáhnout dnešní aktivitu",
         "button_loading": "Stahování"
+      },
+      "activity_graph": {
+        "title": "Aktivita za poslední rok",
+        "total": "Celkem: {count}",
+        "less": "Méně",
+        "more": "Více",
+        "empty_day": "V tento den není žádná aktivita"
       }
     },
     "actions": {

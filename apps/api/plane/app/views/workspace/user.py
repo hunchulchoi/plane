@@ -22,7 +22,7 @@ from django.db.models import (
     Subquery,
 )
 from django.db.models.fields import DateField
-from django.db.models.functions import Cast, ExtractWeek
+from django.db.models.functions import Cast, ExtractWeek, TruncDate
 from django.utils import timezone
 
 # Third party modules
@@ -408,19 +408,33 @@ class WorkspaceUserProfileEndpoint(BaseAPIView):
         )
 
 
+def _visible_user_activities(user, slug, user_id):
+    """Work item activities of ``user_id`` that ``user`` can see."""
+    return IssueActivity.objects.filter(
+        ~Q(field__in=["comment", "vote", "reaction", "draft"]),
+        _visible_issues_q(user, prefix="issue__"),
+        workspace__slug=slug,
+        project__archived_at__isnull=True,
+        actor=user_id,
+    )
+
+
 class WorkspaceUserActivityEndpoint(BaseAPIView):
     permission_classes = [WorkspaceEntityPermission]
 
     def get(self, request, slug, user_id):
         projects = request.query_params.getlist("project", [])
 
-        queryset = IssueActivity.objects.filter(
-            ~Q(field__in=["comment", "vote", "reaction", "draft"]),
-            _visible_issues_q(request.user, prefix="issue__"),
-            workspace__slug=slug,
-            project__archived_at__isnull=True,
-            actor=user_id,
-        ).select_related("actor", "workspace", "issue", "project")
+        queryset = _visible_user_activities(request.user, slug, user_id).select_related(
+            "actor", "workspace", "issue", "project"
+        )
+
+        # A single day, in the timezone of the caller
+        if day := request.query_params.get("date"):
+            try:
+                queryset = queryset.filter(created_at__date=date.fromisoformat(day))
+            except ValueError:
+                return Response({"error": "date must be in YYYY-MM-DD format"}, status=status.HTTP_400_BAD_REQUEST)
 
         if projects:
             queryset = queryset.filter(project__in=projects)
@@ -434,6 +448,27 @@ class WorkspaceUserActivityEndpoint(BaseAPIView):
             request=request,
             queryset=queryset,
             on_results=lambda issue_activities: IssueActivitySerializer(issue_activities, many=True).data,
+        )
+
+
+class WorkspaceUserActivityGraphEndpoint(BaseAPIView):
+    """Number of activities per day over the last year, in the timezone of the caller."""
+
+    permission_classes = [WorkspaceEntityPermission]
+
+    def get(self, request, slug, user_id):
+        end_date = timezone.localdate()
+        start_date = end_date - relativedelta(years=1) + relativedelta(days=1)
+        counts = (
+            _visible_user_activities(request.user, slug, user_id)
+            .filter(created_at__date__gte=start_date, created_at__date__lte=end_date)
+            .annotate(date=TruncDate("created_at"))
+            .order_by("date")
+            .values("date")
+            .annotate(count=Count("id"))
+        )
+        return Response(
+            {"start_date": start_date, "end_date": end_date, "counts": list(counts)}, status=status.HTTP_200_OK
         )
 
 

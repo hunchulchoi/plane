@@ -414,5 +414,11 @@
         }
       }
     }
+  },
+  "daily_progress": {
+    "created": "Vytvorené",
+    "completed": "Dokončené",
+    "last_days": "Posledných {count} dní",
+    "empty": "V tomto období neboli vytvorené ani dokončené žiadne pracovné položky"
   }
 }

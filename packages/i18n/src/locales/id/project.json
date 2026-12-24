@@ -414,5 +414,11 @@
         }
       }
     }
+  },
+  "daily_progress": {
+    "created": "Dibuat",
+    "completed": "Selesai",
+    "last_days": "{count} hari terakhir",
+    "empty": "Tidak ada item kerja yang dibuat atau diselesaikan pada periode ini"
   }
 }

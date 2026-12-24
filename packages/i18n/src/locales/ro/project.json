@@ -414,5 +414,11 @@
         }
       }
     }
+  },
+  "daily_progress": {
+    "created": "Create",
+    "completed": "Finalizate",
+    "last_days": "{count, plural, one {Ultima zi} few {Ultimele # zile} other {Ultimele # de zile}}",
+    "empty": "Nicio activitate nu a fost creată sau finalizată în această perioadă"
   }
 }

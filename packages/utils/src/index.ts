@@ -8,6 +8,7 @@ export * from "./array";
 export * from "./attachment";
 export * from "./auth";
 export * from "./calendar";
+export * from "./calendar-date";
 export * from "./color";
 export * from "./common";
 export * from "./cycle";

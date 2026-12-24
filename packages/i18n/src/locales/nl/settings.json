@@ -94,6 +94,13 @@
         "empty": "We konden geen gegevens vinden. Bekijk je invoer",
         "button": "Activiteit van vandaag downloaden",
         "button_loading": "Downloaden"
+      },
+      "activity_graph": {
+        "title": "Activiteit in het afgelopen jaar",
+        "total": "Totaal: {count}",
+        "less": "Minder",
+        "more": "Meer",
+        "empty_day": "Geen activiteit op deze dag"
       }
     },
     "actions": {

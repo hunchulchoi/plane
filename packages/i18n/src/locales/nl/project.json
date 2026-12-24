@@ -414,5 +414,11 @@
         }
       }
     }
+  },
+  "daily_progress": {
+    "created": "Aangemaakt",
+    "completed": "Voltooid",
+    "last_days": "Laatste {count} dagen",
+    "empty": "Er zijn in deze periode geen werkitems aangemaakt of voltooid"
   }
 }

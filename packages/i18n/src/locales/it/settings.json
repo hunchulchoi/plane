@@ -94,6 +94,13 @@
         "empty": "Non abbiamo trovato dati. Per favore, controlla i tuoi input",
         "button": "Scarica l'attività di oggi",
         "button_loading": "Download in corso"
+      },
+      "activity_graph": {
+        "title": "Attività dell'ultimo anno",
+        "total": "Totale: {count}",
+        "less": "Meno",
+        "more": "Più",
+        "empty_day": "Nessuna attività in questo giorno"
       }
     },
     "actions": {

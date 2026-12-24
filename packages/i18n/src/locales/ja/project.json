@@ -414,5 +414,11 @@
         }
       }
     }
+  },
+  "daily_progress": {
+    "created": "作成済み",
+    "completed": "完了",
+    "last_days": "過去{count}日間",
+    "empty": "この期間に作成または完了した作業項目はありません"
   }
 }

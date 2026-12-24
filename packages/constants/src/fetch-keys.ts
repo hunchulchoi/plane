@@ -147,6 +147,14 @@ export const USER_PROFILE_ACTIVITY = (
     cursor?: string;
   }
 ) => `USER_WORKSPACE_PROFILE_ACTIVITY_${workspaceSlug.toUpperCase()}_${userId.toUpperCase()}_${params?.cursor}`;
+export const USER_PROFILE_ACTIVITY_GRAPH = (workspaceSlug: string, userId: string) =>
+  `USER_PROFILE_ACTIVITY_GRAPH_${workspaceSlug.toUpperCase()}_${userId.toUpperCase()}`;
+export const USER_PROFILE_DAY_ACTIVITY = (workspaceSlug: string, userId: string, date: string) =>
+  `USER_PROFILE_DAY_ACTIVITY_${workspaceSlug.toUpperCase()}_${userId.toUpperCase()}_${date}`;
+export const PROJECT_DAILY_PROGRESS = (workspaceSlug: string, projectId: string, days: number) =>
+  `PROJECT_DAILY_PROGRESS_${workspaceSlug.toUpperCase()}_${projectId.toUpperCase()}_${days}`;
+export const PROJECT_DAILY_PROGRESS_DAY = (workspaceSlug: string, projectId: string, date: string) =>
+  `PROJECT_DAILY_PROGRESS_DAY_${workspaceSlug.toUpperCase()}_${projectId.toUpperCase()}_${date}`;
 export const USER_PROFILE_PROJECT_SEGREGATION = (workspaceSlug: string, userId: string) =>
   `USER_PROFILE_PROJECT_SEGREGATION_${workspaceSlug.toUpperCase()}_${userId.toUpperCase()}`;
 

@@ -94,6 +94,13 @@
         "empty": "Veri bulunamadı. Lütfen girdilerinizi kontrol edin",
         "button": "Bugünün aktivitesini indir",
         "button_loading": "İndiriliyor"
+      },
+      "activity_graph": {
+        "title": "Son bir yıldaki aktivite",
+        "total": "Toplam: {count}",
+        "less": "Daha az",
+        "more": "Daha fazla",
+        "empty_day": "Bu günde aktivite yok"
       }
     },
     "actions": {

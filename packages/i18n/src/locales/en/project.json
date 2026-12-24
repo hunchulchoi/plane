@@ -414,5 +414,11 @@
         }
       }
     }
+  },
+  "daily_progress": {
+    "created": "Created",
+    "completed": "Completed",
+    "last_days": "Last {count} days",
+    "empty": "No work items were created or completed in this period"
   }
 }

@@ -94,6 +94,13 @@
         "empty": "Nebola nájdená žiadna aktivita.",
         "button": "Stiahnuť dnešnú aktivitu",
         "button_loading": "Sťahovanie"
+      },
+      "activity_graph": {
+        "title": "Aktivita za posledný rok",
+        "total": "Celkom: {count}",
+        "less": "Menej",
+        "more": "Viac",
+        "empty_day": "V tento deň nie je žiadna aktivita"
       }
     },
     "actions": {

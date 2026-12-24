@@ -414,5 +414,11 @@
         }
       }
     }
+  },
+  "daily_progress": {
+    "created": "생성",
+    "completed": "완료",
+    "last_days": "최근 {count}일",
+    "empty": "이 기간에 생성되거나 완료된 작업 항목이 없습니다"
   }
 }

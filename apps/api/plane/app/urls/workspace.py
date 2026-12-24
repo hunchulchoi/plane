@@ -18,6 +18,7 @@ from plane.app.views import (
     WorkspaceThemeViewSet,
     WorkspaceUserProfileStatsEndpoint,
     WorkspaceUserActivityEndpoint,
+    WorkspaceUserActivityGraphEndpoint,
     WorkspaceUserProfileEndpoint,
     WorkspaceUserProfileIssuesEndpoint,
     WorkspaceLabelsEndpoint,
@@ -138,6 +139,11 @@ urlpatterns = [
         "workspaces/<str:slug>/user-activity/<uuid:user_id>/",
         WorkspaceUserActivityEndpoint.as_view(),
         name="workspace-user-activity",
+    ),
+    path(
+        "workspaces/<str:slug>/user-activity/<uuid:user_id>/graph/",
+        WorkspaceUserActivityGraphEndpoint.as_view(),
+        name="workspace-user-activity-graph",
     ),
     path(
         "workspaces/<str:slug>/user-activity/<uuid:user_id>/export/",

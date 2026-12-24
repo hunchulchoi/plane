@@ -94,6 +94,13 @@
         "empty": "Brak aktywności.",
         "button": "Pobierz dzisiejszą aktywność",
         "button_loading": "Pobieranie"
+      },
+      "activity_graph": {
+        "title": "Aktywność w ostatnim roku",
+        "total": "Łącznie: {count}",
+        "less": "Mniej",
+        "more": "Więcej",
+        "empty_day": "Brak aktywności w tym dniu"
       }
     },
     "actions": {

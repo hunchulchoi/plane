@@ -414,5 +414,11 @@
         }
       }
     }
+  },
+  "daily_progress": {
+    "created": "Oluşturulan",
+    "completed": "Tamamlanan",
+    "last_days": "Son {count} gün",
+    "empty": "Bu dönemde oluşturulan veya tamamlanan iş öğesi yok"
   }
 }

@@ -414,5 +414,11 @@
         }
       }
     }
+  },
+  "daily_progress": {
+    "created": "Đã tạo",
+    "completed": "Đã hoàn thành",
+    "last_days": "{count} ngày qua",
+    "empty": "Không có mục công việc nào được tạo hoặc hoàn thành trong khoảng thời gian này"
   }
 }

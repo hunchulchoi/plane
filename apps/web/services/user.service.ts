@@ -7,6 +7,7 @@
 // services
 import { API_BASE_URL } from "@plane/constants";
 import type {
+  TActivityGraph,
   TIssue,
   IUser,
   IUserActivityResponse,
@@ -176,12 +177,21 @@ export class UserService extends APIService {
       });
   }
 
+  async getUserActivityGraph(workspaceSlug: string, userId: string): Promise<TActivityGraph> {
+    return this.get(`/api/workspaces/${workspaceSlug}/user-activity/${userId}/graph/`)
+      .then((response) => response?.data)
+      .catch((error) => {
+        throw error?.response?.data;
+      });
+  }
+
   async getUserProfileActivity(
     workspaceSlug: string,
     userId: string,
     params: {
       per_page: number;
       cursor?: string;
+      date?: string;
     }
   ): Promise<IUserActivityResponse> {
     return this.get(`/api/workspaces/${workspaceSlug}/user-activity/${userId}/`, {

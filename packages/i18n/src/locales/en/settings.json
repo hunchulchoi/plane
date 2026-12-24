@@ -94,6 +94,13 @@
         "empty": "We couldn't find data. Kindly view your inputs",
         "button": "Download today's activity",
         "button_loading": "Downloading"
+      },
+      "activity_graph": {
+        "title": "Activity in the last year",
+        "total": "Total: {count}",
+        "less": "Less",
+        "more": "More",
+        "empty_day": "No activity on this day"
       }
     },
     "actions": {

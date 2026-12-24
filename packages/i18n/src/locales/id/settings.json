@@ -94,6 +94,13 @@
         "empty": "Kami tidak dapat menemukan data. Silakan lihat input Anda",
         "button": "Unduh aktivitas hari ini",
         "button_loading": "Mengunduh"
+      },
+      "activity_graph": {
+        "title": "Aktivitas setahun terakhir",
+        "total": "Total: {count}",
+        "less": "Lebih sedikit",
+        "more": "Lebih banyak",
+        "empty_day": "Tidak ada aktivitas pada hari ini"
       }
     },
     "actions": {

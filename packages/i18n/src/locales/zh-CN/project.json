@@ -414,5 +414,11 @@
         }
       }
     }
+  },
+  "daily_progress": {
+    "created": "已创建",
+    "completed": "已完成",
+    "last_days": "最近 {count} 天",
+    "empty": "此期间没有创建或完成的工作项"
   }
 }

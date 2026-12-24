@@ -8,6 +8,7 @@ import { useMemo, useCallback } from "react";
 // plane imports
 import { EUserPermissions, EUserPermissionsLevel } from "@plane/constants";
 import {
+  AnalyticsOutline,
   CyclesOutline,
   IntakeOutline,
   ModuleOutline,
@@ -99,6 +100,16 @@ export const useNavigationItems = ({
         access: [EUserPermissions.ADMIN, EUserPermissions.MEMBER, EUserPermissions.GUEST],
         shouldRender: !!project?.inbox_view,
         sortOrder: 6,
+      },
+      {
+        i18n_key: "sidebar.daily_progress",
+        key: "daily_progress",
+        name: "Daily progress",
+        href: `/${workspaceSlug}/projects/${projectId}/daily-progress`,
+        icon: AnalyticsOutline,
+        access: [EUserPermissions.ADMIN, EUserPermissions.MEMBER, EUserPermissions.GUEST],
+        shouldRender: true,
+        sortOrder: 7,
       },
     ],
     [project]

@@ -94,6 +94,13 @@
         "empty": "Chúng tôi không tìm thấy dữ liệu. Vui lòng kiểm tra đầu vào của bạn",
         "button": "Tải xuống hoạt động hôm nay",
         "button_loading": "Đang tải xuống"
+      },
+      "activity_graph": {
+        "title": "Hoạt động trong năm qua",
+        "total": "Tổng: {count}",
+        "less": "Ít hơn",
+        "more": "Nhiều hơn",
+        "empty_day": "Không có hoạt động trong ngày này"
       }
     },
     "actions": {

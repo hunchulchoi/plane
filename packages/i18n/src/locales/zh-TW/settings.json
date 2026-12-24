@@ -94,6 +94,13 @@
         "empty": "我們找不到資料。請檢查您的輸入",
         "button": "下載今天的活動",
         "button_loading": "下載中"
+      },
+      "activity_graph": {
+        "title": "最近一年的活動",
+        "total": "總計：{count}",
+        "less": "較少",
+        "more": "較多",
+        "empty_day": "當天沒有活動"
       }
     },
     "actions": {

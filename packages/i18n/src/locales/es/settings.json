@@ -94,6 +94,13 @@
         "empty": "No pudimos encontrar datos. Por favor revisa tus entradas",
         "button": "Descargar actividad de hoy",
         "button_loading": "Descargando"
+      },
+      "activity_graph": {
+        "title": "Actividad del último año",
+        "total": "Total: {count}",
+        "less": "Menos",
+        "more": "Más",
+        "empty_day": "No hay actividad en este día"
       }
     },
     "actions": {

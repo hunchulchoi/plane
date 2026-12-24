@@ -9,6 +9,8 @@ import type {
   GithubRepositoriesResponse,
   IProjectUserPropertiesResponse,
   ISearchIssueResponse,
+  TDailyProgressDay,
+  TDailyProgressDayDetail,
   TProjectAnalyticsCount,
   TProjectAnalyticsCountParams,
   TProjectIssuesSearchParams,
@@ -38,6 +40,22 @@ export class ProjectService extends APIService {
         name: data,
       },
     })
+      .then((response) => response?.data)
+      .catch((error) => {
+        throw error?.response?.data;
+      });
+  }
+
+  async getDailyProgress(workspaceSlug: string, projectId: string, days: number): Promise<TDailyProgressDay[]> {
+    return this.get(`/api/workspaces/${workspaceSlug}/projects/${projectId}/daily-progress/`, { params: { days } })
+      .then((response) => response?.data)
+      .catch((error) => {
+        throw error?.response?.data;
+      });
+  }
+
+  async getDailyProgressDay(workspaceSlug: string, projectId: string, date: string): Promise<TDailyProgressDayDetail> {
+    return this.get(`/api/workspaces/${workspaceSlug}/projects/${projectId}/daily-progress/${date}/`)
       .then((response) => response?.data)
       .catch((error) => {
         throw error?.response?.data;
