@@ -6,7 +6,7 @@
 
 // hocuspocus
 import type { Document, Extension, Hocuspocus, onConfigurePayload } from "@hocuspocus/server";
-import { mergeDocumentEditorHTMLIntoYDoc } from "@plane/editor";
+import { mergeDocumentEditorHTMLIntoYDoc } from "@plane/editor/server";
 import { logger } from "@plane/logger";
 import { Redis } from "@/extensions/redis";
 import { AdminCommand, isRestartDocumentCommand } from "@/types/admin-commands";

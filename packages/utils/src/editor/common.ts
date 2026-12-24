@@ -4,6 +4,7 @@
  * See the LICENSE file for details.
  */
 
+import { validate as uuidValidate } from "uuid";
 // local imports
 import { getFileURL } from "../file";
 
@@ -14,6 +15,24 @@ type TEditorSrcArgs = {
 };
 
 /**
+ * @description an editor file node's `src` is stored document content, so it may be used
+ * in an API path only when it is a plain asset id
+ * @param {string} assetId
+ */
+export const isValidAssetId = (assetId: string): boolean => uuidValidate(assetId);
+
+const STORED_ASSET_API_PATH =
+  /^\/api\/assets\/v2\/workspaces\/[^/?#]+\/(?:projects\/[^/?#]+\/)?(?:download\/)?([^/?#]+)\/?(?:[?#]|$)/;
+
+// A stored path may point at a static file, but an API path must be an asset endpoint for a valid asset ID
+const isAllowedStoredSrc = (src: string): boolean => {
+  if (src.startsWith("http")) return true;
+  if (/\.\.|%2e|\\/i.test(src)) return false;
+  if (!src.startsWith("/api/")) return true;
+  return isValidAssetId(STORED_ASSET_API_PATH.exec(src)?.[1] ?? "");
+};
+
+/**
  * @description generate the file source using assetId
  * @param {TEditorSrcArgs} args
  */
@@ -21,12 +40,17 @@ export const getEditorAssetSrc = (args: TEditorSrcArgs): string | undefined => {
   const { assetId, projectId, workspaceSlug } = args;
   if (!assetId) return undefined;
   // Imported HTML can contain a file path instead of a bare asset ID.
-  if (assetId.startsWith("/") || assetId.startsWith("http")) return getFileURL(assetId);
+  if (assetId.startsWith("/") || assetId.startsWith("http")) {
+    return isAllowedStoredSrc(assetId) ? getFileURL(assetId) : undefined;
+  }
+  if (!isValidAssetId(assetId)) return undefined;
   let url: string | undefined = "";
   if (projectId) {
-    url = getFileURL(`/api/assets/v2/workspaces/${workspaceSlug}/projects/${projectId}/${assetId}/`);
+    url = getFileURL(
+      `/api/assets/v2/workspaces/${workspaceSlug}/projects/${projectId}/${encodeURIComponent(assetId)}/`
+    );
   } else {
-    url = getFileURL(`/api/assets/v2/workspaces/${workspaceSlug}/${assetId}/`);
+    url = getFileURL(`/api/assets/v2/workspaces/${workspaceSlug}/${encodeURIComponent(assetId)}/`);
   }
   return url;
 };
@@ -39,6 +63,7 @@ export const getEditorAssetDownloadSrc = (args: TEditorSrcArgs): string | undefi
   const { assetId, projectId, workspaceSlug } = args;
   if (!assetId) return undefined;
   if (assetId.startsWith("http")) return assetId;
+  if (!isAllowedStoredSrc(assetId)) return undefined;
   if (assetId.startsWith("/")) {
     // Preserve the stored workspace/project scope when resolving an API path.
     const downloadPath = assetId.replace(
@@ -47,11 +72,14 @@ export const getEditorAssetDownloadSrc = (args: TEditorSrcArgs): string | undefi
     );
     return getFileURL(downloadPath);
   }
+  if (!isValidAssetId(assetId)) return undefined;
   let url: string | undefined = "";
   if (projectId) {
-    url = getFileURL(`/api/assets/v2/workspaces/${workspaceSlug}/projects/${projectId}/download/${assetId}/`);
+    url = getFileURL(
+      `/api/assets/v2/workspaces/${workspaceSlug}/projects/${projectId}/download/${encodeURIComponent(assetId)}/`
+    );
   } else {
-    url = getFileURL(`/api/assets/v2/workspaces/${workspaceSlug}/download/${assetId}/`);
+    url = getFileURL(`/api/assets/v2/workspaces/${workspaceSlug}/download/${encodeURIComponent(assetId)}/`);
   }
   return url;
 };

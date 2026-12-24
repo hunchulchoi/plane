@@ -10,7 +10,7 @@ import {
   getAllDocumentFormatsFromDocumentEditorBinaryData,
   getBinaryDataFromDocumentEditorHTMLString,
   mergeDocumentEditorHTMLIntoBinaryData,
-} from "@plane/editor";
+} from "@plane/editor/server";
 import type { TDocumentPayload } from "@plane/types";
 import { logger } from "@plane/logger";
 // lib
